@@ -1,0 +1,272 @@
+[
+  [
+    "Destination",
+    "confused",
+    "ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು?",
+    "Ellige hogabeku?",
+    "Where do you want to go?",
+    [
+      "ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ.",
+      "ಕೋರಮಂಗಲಕ್ಕೆ ಹೋಗಬೇಕು."
+    ],
+    [
+      "Ille nillisi. · Stop here.",
+      "Koramangalakke hogabeku. · To Koramangala."
+    ],
+    1,
+    "ಎಲ್ಲಿಗೆ (ellige) asks where to.",
+    "Tell the driver you’re going to Koramangala."
+  ],
+  [
+    "The route",
+    "confused",
+    "ಇಲ್ಲಿ ಎಡಕ್ಕೆ ತಿರುಗಬೇಕಾ?",
+    "Illi edakke tirugabeka?",
+    "Should I turn left here?",
+    [
+      "ಹೌದು, ಎಡಕ್ಕೆ ತಿರುಗಿ.",
+      "ಬಲಕ್ಕೆ ತಿರುಗಿ."
+    ],
+    [
+      "Haudu, edakke tirugi. · Yes, turn left.",
+      "Balakke tirugi. · Turn right."
+    ],
+    0,
+    "ಎಡಕ್ಕೆ (edakke) means left. ಬಲಕ್ಕೆ (balakke) means right.",
+    "Confirm the turn the driver suggests."
+  ],
+  [
+    "At the gate",
+    "happy",
+    "ನಿಮ್ಮ ಮನೆ ಬಂತು! ಇಲ್ಲೇ ನಿಲ್ಲಿಸಬೇಕಾ?",
+    "Nimma mane bantu! Ille nillisabeka?",
+    "We’ve reached your home! Should I stop here?",
+    [
+      "ಮುಂದೆ ಹೋಗಿ.",
+      "ಹೌದು, ಇಲ್ಲೇ ನಿಲ್ಲಿಸಿ."
+    ],
+    [
+      "Munde hogi. · Go ahead.",
+      "Haudu, ille nillisi. · Yes, stop here."
+    ],
+    1,
+    "ಇಲ್ಲೇ (ille) means right here.",
+    "Ask to stop at your gate."
+  ],
+  [
+    "Breakfast",
+    "happy",
+    "ಏನು ಬೇಕು?",
+    "Enu beku?",
+    "What would you like?",
+    [
+      "ಒಂದು ಮಸಾಲೆ ದೋಸೆ ಕೊಡಿ.",
+      "ಒಂದು ಕಾಫಿ ಕೊಡಿ."
+    ],
+    [
+      "Ondu masale dose kodi. · One masala dosa, please.",
+      "Ondu kaafi kodi. · One coffee, please."
+    ],
+    0,
+    "ಕೊಡಿ makes a polite request.",
+    "Order a masala dosa."
+  ],
+  [
+    "Dine in",
+    "confused",
+    "ಇಲ್ಲೇ ತಿಂತೀರಾ, ಪಾರ್ಸೆಲಾ?",
+    "Ille tinteera, parcella?",
+    "Eating here or taking away?",
+    [
+      "ಪಾರ್ಸೆಲ್ ಮಾಡಿ.",
+      "ಇಲ್ಲೇ ತಿಂತೀನಿ."
+    ],
+    [
+      "Parcel maadi. · Pack it to go.",
+      "Ille tinteeni. · I’ll eat here."
+    ],
+    1,
+    "ತಿಂತೀನಿ is conversational Kannada for I’ll eat.",
+    "You’re staying for breakfast."
+  ],
+  [
+    "Coffee",
+    "happy",
+    "ಕಾಫಿಗೆ ಸಕ್ಕರೆ ಬೇಕಾ?",
+    "Kaafge sakkare bekaa?",
+    "Would you like sugar in your coffee?",
+    [
+      "ಸಕ್ಕರೆ ಬೇಡ.",
+      "ಸ್ವಲ್ಪ ಹಾಕಿ."
+    ],
+    [
+      "Sakkare beda. · No sugar.",
+      "Swalpa haaki. · Add a little."
+    ],
+    0,
+    "ಬೇಡ politely declines something.",
+    "You prefer unsweetened coffee."
+  ],
+  [
+    "At the stall",
+    "happy",
+    "ಯಾವ ಹಣ್ಣು ಬೇಕು?",
+    "Yaava hannu beku?",
+    "Which fruit would you like?",
+    [
+      "ಸೇಬು ಕೊಡಿ.",
+      "ಬಾಳೆಹಣ್ಣು ಕೊಡಿ."
+    ],
+    [
+      "Sebu kodi. · Apples, please.",
+      "Baalehannu kodi. · Bananas, please."
+    ],
+    1,
+    "ಹಣ್ಣು means fruit.",
+    "Buy some bananas."
+  ],
+  [
+    "Quantity",
+    "confused",
+    "ಎಷ್ಟು ಕೊಡಲಿ?",
+    "Eshtu kodali?",
+    "How much shall I give you?",
+    [
+      "ಅರ್ಧ ಕಿಲೋ ಕೊಡಿ.",
+      "ಎರಡು ಕಿಲೋ ಕೊಡಿ."
+    ],
+    [
+      "Ardha kilo kodi. · Half a kilo, please.",
+      "Eradu kilo kodi. · Two kilos, please."
+    ],
+    0,
+    "ಅರ್ಧ means half.",
+    "Ask for half a kilo."
+  ],
+  [
+    "Bargaining",
+    "happy",
+    "ಕಿಲೋಗೆ ನೂರು ರೂಪಾಯಿ.",
+    "Kiloge nooru roopaayi.",
+    "It’s a hundred rupees per kilo.",
+    [
+      "ಸರಿ, ಕೊಡಿ.",
+      "ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿ."
+    ],
+    [
+      "Sari, kodi. · Okay, give it to me.",
+      "Swalpa kadime maadi. · Lower it a little, please."
+    ],
+    1,
+    "ಕಡಿಮೆ means less.",
+    "Ask for a better price."
+  ],
+  [
+    "Flat visit",
+    "happy",
+    "ಮನೆ ನೋಡೋಕೆ ಯಾವಾಗ ಬರ್ತೀರಾ?",
+    "Mane nodoke yaavaaga barteera?",
+    "When will you come to see the house?",
+    [
+      "ನಾಳೆ ಬರ್ತೀನಿ.",
+      "ಇವತ್ತು ಬರ್ತೀನಿ."
+    ],
+    [
+      "Naale barteeni. · I’ll come tomorrow.",
+      "Ivattu barteeni. · I’ll come today."
+    ],
+    0,
+    "ಯಾವಾಗ asks when.",
+    "Schedule the visit for tomorrow."
+  ],
+  [
+    "Rent",
+    "confused",
+    "ಬಾಡಿಗೆ ಬಗ್ಗೆ ಏನಾದರೂ ಕೇಳಬೇಕಾ?",
+    "Baadige bagge enaadaru kelabekaa?",
+    "Any questions about the rent?",
+    [
+      "ನೀರು ಇದೆಯಾ?",
+      "ತಿಂಗಳಿಗೆ ಎಷ್ಟು?"
+    ],
+    [
+      "Neeru ideyaa? · Is water available?",
+      "Tingalige eshtu? · How much per month?"
+    ],
+    1,
+    "ತಿಂಗಳಿಗೆ means per month.",
+    "Ask for the monthly amount."
+  ],
+  [
+    "Moving in",
+    "happy",
+    "ಯಾವಾಗ ಮನೆಗೆ ಬರ್ತೀರಾ?",
+    "Yaavaaga manege barteera?",
+    "When will you move in?",
+    [
+      "ಮುಂದಿನ ವಾರ.",
+      "ಈ ವಾರ."
+    ],
+    [
+      "Mundina vaara. · Next week.",
+      "Ee vaara. · This week."
+    ],
+    0,
+    "ಮುಂದಿನ means next.",
+    "You need one more week."
+  ],
+  [
+    "First day",
+    "happy",
+    "ನಿಮ್ಮ ಹೆಸರೇನು?",
+    "Nimma hesarenu?",
+    "What’s your name?",
+    [
+      "ನನ್ನ ಹೆಸರು ಕಿರಣ್.",
+      "ನಾನು ಪುಣೆಯಿಂದ ಬಂದಿದ್ದೇನೆ."
+    ],
+    [
+      "Nanna hesaru Kiran. · My name is Kiran.",
+      "Naanu Puneyinda bandiddene. · I’m from Pune."
+    ],
+    0,
+    "ಹೆಸರು means name.",
+    "Introduce yourself as Kiran."
+  ],
+  [
+    "Stand-up",
+    "confused",
+    "ಕೆಲಸ ಮುಗಿದಿದೆಯಾ?",
+    "Kelasa mugidideyaa?",
+    "Is the work finished?",
+    [
+      "ಹೌದು, ಮುಗಿದಿದೆ.",
+      "ಇನ್ನೂ ಸ್ವಲ್ಪ ಬಾಕಿ ಇದೆ."
+    ],
+    [
+      "Haudu, mugidide. · Yes, it’s finished.",
+      "Innu swalpa baaki ide. · There’s a little left."
+    ],
+    1,
+    "ಬಾಕಿ means remaining.",
+    "Explain that you still have a little to do."
+  ],
+  [
+    "Lunch break",
+    "happy",
+    "ಊಟಕ್ಕೆ ಹೋಗೋಣವಾ?",
+    "Ootakke hogonavaa?",
+    "Shall we go for lunch?",
+    [
+      "ಹೌದು, ಹೋಗೋಣ.",
+      "ಆಮೇಲೆ ಹೋಗೋಣ."
+    ],
+    [
+      "Haudu, hogona. · Yes, let’s go.",
+      "Aamele hogona. · Let’s go later."
+    ],
+    0,
+    "ಹೋಗೋಣ means let’s go.",
+    "Accept the invitation and leave now."
+  ]
+]
