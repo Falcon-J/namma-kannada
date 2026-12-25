@@ -1,0 +1,1 @@
+{"name":"sarvamhack","private":true,"scripts":{"start":"node server.mjs","dev":"node --watch server.mjs","build":"node build.mjs","test":"node --test"}}
