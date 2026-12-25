@@ -1,0 +1,8 @@
+*
+!server.mjs
+!index.html
+!Dockerfile
+!lessons.json
+!audio/
+!audio/*.wav
+!audio/.gitkeep
