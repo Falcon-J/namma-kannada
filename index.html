@@ -1,0 +1,83 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Namma Kannada · Bengaluru</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f3e9;color:#123e35;margin:0;font:16px/1.55 system-ui}main{max-width:620px;margin:auto;padding:26px 18px}header,nav{display:flex;justify-content:space-between;align-items:center}header{font-weight:800}small{font: bold 12px monospace;letter-spacing:1px}section{background:#073f36;color:white;border-radius:24px;padding:24px;margin:22px 0}h1{font:normal 38px Georgia;margin:10px 0 18px}button{font:inherit;font-weight:600;padding:13px 18px;border:1px solid #c3ccc0;border-radius:15px;background:white;color:inherit;cursor:pointer}button:hover{outline:2px solid #df9f25}section button,#next{background:#ffcd54;color:#123e35;border:0}#hint{background:none;color:white;text-decoration:underline}#source{color:#c8e1d6;font-size:14px}#choices button{width:100%;text-align:left;margin-bottom:10px}span{display:block;font:14px/1.6 system-ui;margin-top:4px}#line{font-size:21px}#next{width:100%}#result{font-weight:600}button:disabled{cursor:default;opacity:.7}
+select{display:block;width:100%;margin-top:18px;padding:12px;border-radius:12px;background:#fff;color:inherit;font:inherit;border:1px solid #c3ccc0}
+progress{accent-color:#11775a;width:100%;height:8px}
+#source{min-height:22px;margin-bottom:0}
+#play{color:#123e35}
+@media(max-width:400px){section{padding:16px}button{padding:12px}h1{font-size:32px}}
+</style>
+<main><header>Namma Kannada <small id=count></small></header>
+<select id=route aria-label="Choose a conversation"><option>01 · Auto ride</option><option>02 · Darshini breakfast</option><option>03 · Fruit market</option><option>04 · Renting a flat</option><option>05 · At work</option></select>
+<progress id=meter aria-label="Scenes completed" max=15 value=0></progress>
+<section><small id=label>BENGALURU</small><h1 id=scene>Loading…</h1>
+<nav><button id=play>▶ Listen</button><button id=hint>Show words</button></nav>
+<p id=source role=status></p><div id=line hidden></div></section>
+<b id=goal></b><p id=choices></p><p role=status id=result></p><button hidden id=next>Continue →</button></main>
+<script type=module>
+const $=id=>document.getElementById(id)
+let i=0, lessons, audio, speech
+const completed=new Set()
+$('route').onchange=()=>{i=$('route').selectedIndex*3;render()}
+const synth=window.speechSynthesis
+function stop(){audio?.pause();synth?.cancel();speech=null}
+function render(){
+ stop()
+ const [title,,text,roman,meaning,answers,translations,correct,tip]=lessons[i]
+ $('scene').textContent=title
+ $('route').selectedIndex=Math.floor(i/3)
+ $('label').textContent='BENGALURU / SCENE '+(i%3+1)+' OF 3'
+ $('count').textContent=completed.size+' / 15 DONE'
+ $('goal').textContent=lessons[i][9]
+ $('result').textContent=''
+ $('next').hidden=$('line').hidden=true
+ $('hint').textContent='Show words'
+ $('line').textContent=text
+ const sub=document.createElement('span')
+ sub.textContent=roman+' · '+meaning
+ $('line').append(sub)
+ $('hint').onclick=()=>{ $('line').hidden=!$('line').hidden; $('hint').textContent=$('line').hidden?'Show words':'Hide words' }
+ $('source').textContent='Checking audio…'
+ $('play').disabled=true
+ const clip=audio=new Audio('./audio/'+i+'.wav')
+ clip.oncanplay=()=>{if(audio===clip){$('source').textContent='Sarvam · Kannada';$('play').disabled=false}}
+ clip.onerror=()=>{if(audio===clip){$('source').textContent='Device preview · Sarvam clip unavailable';$('play').disabled=false}}
+ $('play').onclick=async()=>{
+ stop()
+ if(clip.error){
+ const voice=synth?.getVoices().find(v=>/^kn[-_]/i.test(v.lang))
+ if(!voice){$('source').textContent='No Kannada voice installed. Use Show words to practice.';return}
+ const u=speech=new SpeechSynthesisUtterance(text)
+ u.voice=voice;u.lang='kn-IN'
+ u.onerror=()=>{if(speech===u)$('source').textContent='Device speech failed. Use Show words.'}
+ synth.speak(u);return
+ }
+ clip.currentTime=0
+ try{await clip.play()}catch{if(audio===clip)$('source').textContent='Playback failed. Try again.'}
+ }
+ $('choices').replaceChildren()
+ answers.forEach((a,j)=>{
+ const btn=document.createElement('button')
+ btn.textContent=a
+ const gloss=document.createElement('span')
+ gloss.textContent=translations[j].split(' · ')[0]
+ btn.append(gloss)
+ btn.onclick=()=>{
+ gloss.textContent=translations[j]
+ if(j!==correct){$('result').textContent='Try again. '+tip;return}
+ completed.add(i)
+ $('meter').value=completed.size
+ $('count').textContent=completed.size+' / 15 DONE'
+ $('result').textContent='Correct! '+tip
+ for(const b of $('choices').children)b.disabled=true
+ if($('line').hidden)$('hint').click()
+ $('next').hidden=false
+ $('next').textContent=i===14?'Back to auto ride':i%3===2?'Next conversation →':'Continue →'
+ }
+ $('choices').append(btn)
+ })
+}
+$('next').onclick=()=>{i=(i+1)%lessons.length;render()}
+try{lessons=await (await fetch('./lessons.json')).json();render()}catch{$('scene').textContent='Could not load lessons. Refresh to retry.'}
+</script></html>
